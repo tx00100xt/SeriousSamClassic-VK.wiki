@@ -14,7 +14,7 @@ wget https://aur.archlinux.org/cgit/aur.git/snapshot/serioussam-vk.tar.gz
 #### Unpack and build
 ```bash 
 tar -xzvpf serioussam-vk.tar.gz
-cd serioussam
+cd serioussam-vk
 makepkg
 sudo pacman -U serioussam-vk-1.10.4-5-x86_64.pkg.tar.zst
 ```
@@ -24,7 +24,7 @@ wget https://aur.archlinux.org/cgit/aur.git/snapshot/serioussam-alpha.tar.gz
 ```
 #### Unpack and build
 ```bash 
-tar -xzvpf serioussam.tar.gz
+tar -xzvpf serioussam-alpha.tar.gz
 cd serioussam-alpha
 makepkg
 sudo pacman -U  serioussam-alpha-1.5-1-x86_64.pkg.tar.zst
