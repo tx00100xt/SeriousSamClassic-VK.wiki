@@ -5,7 +5,7 @@ Note: The build of the game for Raspberry PI OS 32-bit and 64-bit is identical. 
 #### Installing dependencies
 ```bash 
 sudo apt-get update -y --allow-releaseinfo-change
-sudo apt-get install --no-install-recommends -y git bison flex cmake make gcc libc6-dev libsdl2-dev libogg-dev libvorbis-dev zlib1g-dev
+sudo apt-get install --no-install-recommends -y git bison flex cmake make gcc libc6-dev libsdl2-dev libogg-dev libvorbis-dev zlib1g-dev libvulkan1 libvulkan-dev
 ```
 #### Getting the source code
 ```bash 
