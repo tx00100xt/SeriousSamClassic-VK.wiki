@@ -252,7 +252,7 @@ Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
 Pre-Depends:
 Conflicts: serioussamclassic
 Recommends: mangohud
-Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3, libvulkan1 
 Description: Open source game engine version developed by Croteam for Serious Sam Classic with Vulkan support (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
