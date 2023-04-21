@@ -143,7 +143,7 @@ Now that we know how the executable files, libraries and game data should be loc
 
 #### Installing dependencies
 ```bash 
-sudo apt-get install build-essential cmake flex bison git wget libsdl2-dev libvorbis-dev zlib1g-dev
+sudo apt-get install build-essential cmake flex bison git wget libsdl2-dev libvorbis-dev zlib1g-dev debhelper lintian
 ```
 #### Getting the source code
 ```bash 
@@ -206,12 +206,12 @@ cd ../../../
 ```
 ### Prepare and building deb package
 
-#### serioussamclassic:
+#### serioussamclassic-vk:
 
 Create directories for the package being created.
 ```bash 
-mkdir serioussamclassic-1.10.4-1_buster13_amd64
-cd serioussamclassic-1.10.4-1_buster13_amd64
+mkdir serioussamclassic-vk-1.10.4-1_buster13_amd64
+cd serioussamclassic-vk-1.10.4-1_buster13_amd64
 mkdir {DEBIAN,usr,usr/bin,usr/share,usr/share/serioussam,usr/share/serioussamse,usr/share/applications}
 mkdir {usr/lib,usr/lib/x86_64-linux-gnu,usr/lib/x86_64-linux-gnu/serioussam,usr/lib/x86_64-linux-gnu/serioussamse}
 mkdir {usr/icon,usr/icon/hicolor,usr/icon/hicolor/32x32,usr/icon/hicolor/32x32/apps,,usr/icon/hicolor/48x48,usr/icon/hicolor/48x48/apps}
@@ -220,65 +220,67 @@ cd ..
 Let's copy the compiled files and data files.
 ```bash
 cd SeriousSamClassic-VK
-cp -vfr SamTFE/Sources/build/serioussam* ../serioussamclassic-1.10.4-1_buster13_amd64/usr/bin
-cp -vfr SamTSE/Sources/build/serioussamse* ../serioussamclassic-1.10.4-1_buster13_amd64/usr/bin
-cp -vfr SamTFE/Sources/build/Debug/libEngine.so ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu
-cp -vfr SamTSE/Sources/build/Debug/libEngineMP.so ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu
-cp -vfr SamTFE/Sources/build/Debug/{libShaders.so,libGame.so,libEntities.so,libamp11lib.so} ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam
-cp -vfr SamTSE/Sources/build/Debug/{libShaders.so,libGameMP.so,libEntitiesMP.so,libamp11lib.so} ../serioussamclassic-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse
-cp -vfr SamTFE/{SE1_10b.gro,ModEXT.txt} ../serioussamclassic-1.10.4-1_buster13_amd64/usr/share/serioussam
-cp -vfr SamTSE/{SE1_10b.gro,ModEXT.txt} ../serioussamclassic-1.10.4-1_buster13_amd64/usr/share/serioussamse
+cp -vfr SamTFE/Sources/build/serioussam* ../serioussamclassic-vk-1.10.4-1_buster13_amd64/usr/bin
+cp -vfr SamTSE/Sources/build/serioussamse* ../serioussamclassic-vk-1.10.4-1_buster13_amd64/usr/bin
+cp -vfr SamTFE/Sources/build/Debug/libEngine.so ../serioussamclassic-vk-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu
+cp -vfr SamTSE/Sources/build/Debug/libEngineMP.so ../serioussamclassic-vk-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu
+cp -vfr SamTFE/Sources/build/Debug/{libShaders.so,libGame.so,libEntities.so,libamp11lib.so} ../serioussamclassic-vk-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam
+cp -vfr SamTSE/Sources/build/Debug/{libShaders.so,libGameMP.so,libEntitiesMP.so,libamp11lib.so} ../serioussamclassic-vk-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse
+cp -vfr SamTFE/{SE1_10b.gro,ModEXT.txt} ../serioussamclassic-vk-1.10.4-1_buster13_amd64/usr/share/serioussam
+cp -vfr SamTSE/{SE1_10b.gro,ModEXT.txt} ../serioussamclassic-vk-1.10.4-1_buster13_amd64/usr/share/serioussamse
 cd ..
 ```
 Now let's create the files to create the deb package.
 
 ```bash
-cd serioussamclassic-1.10.4-1_buster13_amd64/DEBIAN
+cd serioussamclassic-vk-1.10.4-1_buster13_amd64/DEBIAN
 ```
 ```bash
 nano -w control
 ```
 ```bash
-Package: serioussamclassic
+Package: serioussamclassic-vk
 Version: 1.10.4-0
 Architecture: amd64
 Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
 Pre-Depends:
+Conflicts: serioussamclassic
 Recommends: mangohud
-Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
-Description: Open source game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3
+Description: Open source game engine version developed by Croteam for Serious Sam Classic with Vulkan support (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
 ```bash
 nano -w postinst
 chmod a+x postinst
 ```
-<pre>
+```bash
 #!/bin/bash
 set -e
 HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 echo $HOME_DIR
 rm -rf $HOME_DIR/.local/share/Serious-Engine
-mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine
-mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine/serioussam
-mkdir $HOME_DIR $HOME_DIR/.local/share/Serious-Engine/serioussamse
-chown -R $USER:$USER $HOME_DIR/.local/share/Serious-Engine
+mkdir $HOME_DIR/.local/share/Serious-Engine
+mkdir $HOME_DIR/.local/share/Serious-Engine/serioussam
+mkdir $HOME_DIR/.local/share/Serious-Engine/serioussamse
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
+chown -R $USER:$USER $HOME_DIR/.local/share/Serious-Engine
 set -e
 if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
 if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
-</pre>
+```
 
 ```bash
 nano -w postrm
 chmod a+x postrm
 ```
-<pre>
+```bash
 #!/bin/bash
 set -e
 HOME_DIR=$(cat /etc/passwd | grep $USER |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
@@ -287,9 +289,8 @@ rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 set -e
 if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
-if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
-</pre>
-
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
+```
 ```bash
 cd ..
 cd usr/share/applications
@@ -339,12 +340,12 @@ Assign file permissions
 
 ```bash
 cd ../
-sudo chown -R root:root serioussamclassic-1.10.4-1_buster13_amd6
+sudo chown -R root:root serioussamclassic-vk-1.10.4-1_buster13_amd6
 ```
 Let's build a deb package.
 
 ```bash
-sudo dpkg-deb --build serioussamclassic-1.10.4-1_buster13_amd64
+sudo dpkg-deb --build serioussamclassic-vk-1.10.4-1_buster13_amd64
 ```
 Now let's build deb packages for modifications
 
@@ -383,10 +384,11 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
-Pre-Depends: serioussamclassic
+Pre-Depends: serioussamclassic | serioussamclassic-vk
 Recommends: mangohud
-Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3
 Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
@@ -458,10 +460,11 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
-Pre-Depends: serioussamclassic
+Pre-Depends: serioussamclassic | serioussamclassic-vk
 Recommends: mangohud
-Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3
 Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
