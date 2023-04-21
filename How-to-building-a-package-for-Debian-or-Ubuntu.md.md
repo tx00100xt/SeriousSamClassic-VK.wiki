@@ -386,9 +386,9 @@ Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
 Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
-Pre-Depends: serioussamclassic | serioussamclassic-vk
+Pre-Depends:
 Recommends: mangohud
-Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3, serioussamclassic | serioussamclassic-vk
 Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
@@ -409,7 +409,7 @@ nano -w postrm
 #!/bin/bash
 set -e
 if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
-if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
 </pre>
 
 Let's calculate the md5 sums of the files in the package.
@@ -461,10 +461,10 @@ Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
 Architecture: amd64
-Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
-Pre-Depends: serioussamclassic | serioussamclassic-vk
+Homepage: https://github.com/tx00100xt/SeriousSamAlphaRemake.git
+Pre-Depends:
 Recommends: mangohud
-Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3
+Depends: libc6 (>= 2.28), libsdl2-2.0-0 (>= 2.0.6), libstdc++6 (>= 5), zlib1g (>= 1:1.1.4), libvorbisfile3, serioussamclassic | serioussamclassic-vk
 Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
 ```
 
@@ -485,7 +485,7 @@ nano -w postrm
 #!/bin/bash
 set -e
 if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
-if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
 </pre>
 
 Let's calculate the md5 sums of the files in the package.
