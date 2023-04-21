@@ -215,7 +215,7 @@ mkdir serioussamclassic-vk-1.10.4-1_buster13_amd64
 cd serioussamclassic-vk-1.10.4-1_buster13_amd64
 mkdir {DEBIAN,usr,usr/bin,usr/share,usr/share/serioussam,usr/share/serioussamse,usr/share/applications}
 mkdir {usr/lib,usr/lib/x86_64-linux-gnu,usr/lib/x86_64-linux-gnu/serioussam,usr/lib/x86_64-linux-gnu/serioussamse}
-mkdir {usr/icon,usr/icon/hicolor,usr/icon/hicolor/32x32,usr/icon/hicolor/32x32/apps,,usr/icon/hicolor/48x48,usr/icon/hicolor/48x48/apps}
+mkdir {usr/share/icons,usr/share/icons/hicolor,usr/share/icons/hicolor/32x32,usr/share/icons/hicolor/32x32/apps,,usr/share/icons/hicolor/48x48,usr/share/icons/hicolor/48x48/apps}
 cd ..
 ```
 Let's copy the compiled files and data files.
@@ -329,8 +329,8 @@ Categories=Application;Game;
 
 Choose a suitable game icon for the shortcut in the menu and copy it to the prepared package
 ```bash
-cp serioussam.png usr/icon/hicolor/32x32,usr/icon/hicolor/32x32/apps
-cp serioussam.png usr/icon/hicolor/32x32,usr/icon/hicolor/48x48/apps
+cp serioussam.png usr/share/icons/hicolor/32x32,usr/icon/hicolor/32x32/apps
+cp serioussam.png usr/share/icons/hicolor/32x32,usr/icon/hicolor/48x48/apps
 ```
 
 Let's calculate the md5 sums of the files in the package.
@@ -506,6 +506,8 @@ sudo dpkg-deb --build serioussamclassic-alpha-1.10.4-1_buster13_amd64
 ```
 
 You can use gdebi-gtk to install the package.
+
+![gdebi](https://i121.fastpic.org/big/2023/0421/2b/7fc97ff55ae7bcbcc8a2c5cf64538d2b.jpeg)
 
 ### Modifications resources
 
