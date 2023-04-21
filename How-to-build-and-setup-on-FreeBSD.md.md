@@ -114,8 +114,8 @@ make -j8
 ```
 Place the resulting libraries libEntities.so and libGame.so from build/Debug into the SamTFE/Mods/SSA/Bin folder
 ```bash 
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/libEntities.so ../../Mods/SSA/Bin
+cp -vfr Debug/libGame.so ../../Mods/SSA/Bin
 cd ../../../../
 ```
 #### Game resources
