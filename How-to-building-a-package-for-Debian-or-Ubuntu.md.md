@@ -204,7 +204,9 @@ make ecc
 make -j8
 cd ../../../../
 ```
-#### Prepare and building deb package
+### Prepare and building deb package
+
+#### serioussamclassic:
 
 Create directories for the package being created.
 ```bash 
@@ -341,6 +343,161 @@ Let's build a deb package.
 ```bash
 dpkg-deb --build serioussamclassic-1.10.4-1_buster13_amd64
 ```
+Now let's build deb packages for modifications
+
+#### serioussamclassic-xplus:
+
+Create directories for the package being created.
+```bash 
+mkdir serioussamclassic-xplus-1.10.4-1_buster13_amd64
+cd serioussamclassic-xplus-1.10.4-1_buster13_amd64
+mkdir {DEBIAN,usr,usr/lib,usr/lib,usr/lib/x86_64-linux-gnu}
+mkdir {usr/lib/x86_64-linux-gnu/serioussam,usr/lib/x86_64-linux-gnu/serioussamse}
+mkdir {usr/lib/x86_64-linux-gnu/serioussam/Mods,usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS}
+mkdir {usr/lib/x86_64-linux-gnu/serioussamse/Mods,usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS}
+cd ..
+```
+Let's copy the compiled files and data files.
+```bash
+cd SeriousSamClassic-VK
+cp -vfr SamTFE/Sources/build-xplus/Debug/*.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
+cp -vfr SamTSE/Sources/build-xplus/Debug/*.so ../serioussamclassic-xplus-1.10.4-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
+cd ..
+```
+Now let's create the files to create the deb package.
+
+```bash
+cd serioussamclassic-xplus-1.10.4-1_buster13_amd64/DEBIAN
+```
+```bash
+nano -w control
+```
+```bash
+Package: serioussamclassic-xplus
+Version: 1.10.4-0_buster13
+Architecture: amd64
+Section: games
+Priority: optional
+Installed-Size: 12600
+Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
+Pre-Depends: serioussamclassic
+Recommends: mangohud
+Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
+```
+
+```bash
+nano -w postinst
+```
+<pre>
+#!/bin/bash
+set -e
+if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
+if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
+</pre>
+
+```bash
+nano -w postrm
+```
+<pre>
+#!/bin/bash
+set -e
+if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
+</pre>
+
+Let's calculate the md5 sums of the files in the package.
+```bash
+md5deep -r usr > DEBIAN/md5sums
+```
+Assign file permissions
+
+```bash
+cd ../
+chown -R root:root serioussamclassic-xplus-1.10.4-1_buster13_amd6
+```
+Let's build a deb package.
+
+```bash
+dpkg-deb --build serioussamclassic-xplus-1.10.4-1_buster13_amd64
+```
+#### serioussamclassic-alpha:
+
+Create directories for the package being created.
+```bash 
+mkdir serioussamclassic-alpha-1.5.1-1_buster13_amd64
+cd serioussamclassic-alpha-1.5.1-1_buster13_amd64
+mkdir {DEBIAN,usr,usr/lib,usr/lib,usr/lib/x86_64-linux-gnu,usr/lib/x86_64-linux-gnu/serioussam}
+mkdir {usr/lib/x86_64-linux-gnu/serioussam/Mods,usr/lib/x86_64-linux-gnu/serioussam/Mods/SSA}
+cd ..
+```
+Let's copy the compiled files and data files.
+```bash
+cd SeriousSamClassic-VK
+cp -vfr SamTFE/Sources/build-xplus/Debug/*.so ../serioussamclassic-alpha-1.5.1-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussam/Mods/XPLUS
+cp -vfr SamTSE/Sources/build-xplus/Debug/*.so ../serioussamclassic-alpha-1.5.1-1_buster13_amd64/usr/lib/x86_64-linux-gnu/serioussamse/Mods/XPLUS
+cd ..
+```
+Now let's create the files to create the deb package.
+
+```bash
+cd serioussamclassic-alpha-1.5.1-1_buster13_amd64/DEBIAN
+```
+```bash
+nano -w control
+```
+```bash
+Package: serioussamclassic-alpha
+Version: 1.5.1-1_buster13
+Architecture: amd64
+Section: games
+Priority: optional
+Installed-Size: 12600
+Maintainer: tx00100xt <tx00100xt@yandex.ru>
+Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
+Pre-Depends: serioussamclassic
+Recommends: mangohud
+Depends: glibc (>= 2.24), sdl2, libvorbis, zlib, zenity
+Description: Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
+```
+
+```bash
+nano -w postinst
+```
+<pre>
+#!/bin/bash
+set -e
+if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
+if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-database ; fi
+</pre>
+
+```bash
+nano -w postrm
+```
+<pre>
+#!/bin/bash
+set -e
+if [ -x "`which update-menus 2>/dev/null`" ] ; then update-menus ; fi
+if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-datab
+</pre>
+
+Let's calculate the md5 sums of the files in the package.
+```bash
+md5deep -r usr > DEBIAN/md5sums
+```
+Assign file permissions
+
+```bash
+cd ../
+chown -R root:root serioussamclassic-alpha-1.10.4-1_buster13_amd6
+```
+Let's build a deb package.
+
+```bash
+dpkg-deb --build serioussamclassic-alpha-1.10.4-1_buster13_amd64
+```
+
 You can use gdebi-gtk to install the package.
 
 ### Modifications resources
