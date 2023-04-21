@@ -47,8 +47,8 @@ Place the resulting binaries and libraries from build and build/Debug into the S
 ```bash 
 cd ..
 cd build
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/*.so ../../Bin
+cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
 ```
 Place the resulting libraries libEntities.so and libGame.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
 ```bash 
@@ -78,8 +78,8 @@ Place the resulting binaries and libraries from build and build/Debug into the S
 ```bash 
 cd ..
 cd build
-cp SamTFE/Bin
-cp SamTFE/Bin
+cp -vfr Debug/*.so ../../Bin
+cp -vfr {SeriousSam,DedicatedServer,MakeFONT} ../../Bin
 ```
 Place the resulting libraries libEntitiesMP.so and libGameMP.so from build-xplus/Debug into the SamTFE/Mods/XPLUS/Bin folder
 ```bash 
