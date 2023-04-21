@@ -143,7 +143,7 @@ Now that we know how the executable files, libraries and game data should be loc
 
 #### Installing dependencies
 ```bash 
-sudo apt-get install build-essential cmake flex bison git wget libsdl2-dev libvorbis-dev zlib1g-dev debhelper lintian
+sudo apt-get install build-essential cmake flex bison git wget libsdl2-dev libvorbis-dev zlib1g-dev libvulkan-dev vulkan-validationlayers-dev debhelper lintian
 ```
 #### Getting the source code
 ```bash 
@@ -518,6 +518,8 @@ Note you must remove the libraries contained in the archive after unpacking the 
 tar -xJvpf SeriousSamAlphaRemake_v1.5.tar.xz 
 rm Mods/SSA/Bin/libEntities.so
 rm Mods/SSA/Bin/libGame.so
+cp -vfr Mods/* ~/.local/share/Serious-Engine/serioussam
+rm -rf Mods
 ```
 
 #### Getting XPLUS Data
@@ -526,6 +528,16 @@ for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/
 
 for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTSE-XPLUS/SamTSE-XPLUS.tar.xz.parta$var; done; cat SamTSE-XPLUS.tar.xz.part* > SamTSE-XPLUS.tar.xz
 ```
+```bash
+tar -xJvpf SamTFE-XPLUS.tar.xz
+cp -vfr Mods/* ~/.local/share/Serious-Engine/serioussam
+rm -rf Mods
+``````bash
+tar -xJvpf SamTSE-XPLUS.tar.xz
+cp -vfr Mods/* ~/.local/share/Serious-Engine/serioussamse
+rm -rf Mods
+```
+
 ### Game resources
 
 To start the game, you'll need the original resurces of a licensed copy of Serious Sam: The First Encounter and Serious Sam: The Second Encounter.
