@@ -257,7 +257,7 @@ Description: Open source game engine version developed by Croteam for Serious Sa
 
 ```bash
 nano -w postinst
-chmod a+x postinst
+chmod 775 postinst
 ```
 ```bash
 #!/bin/bash
@@ -278,7 +278,7 @@ if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" 
 
 ```bash
 nano -w postrm
-chmod a+x postrm
+chmod 775 postrm
 ```
 ```bash
 #!/bin/bash
@@ -395,6 +395,7 @@ Description: Open source nodifications based on game engine version developed by
 
 ```bash
 nano -w postinst
+chmod 775 postinst
 ```
 <pre>
 #!/bin/bash
@@ -405,6 +406,7 @@ if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" 
 
 ```bash
 nano -w postrm
+chmod 775 postrm
 ```
 <pre>
 #!/bin/bash
@@ -415,6 +417,7 @@ if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-da
 
 Let's calculate the md5 sums of the files in the package.
 ```bash
+cd ../
 md5deep -rl usr > DEBIAN/md5sums
 ```
 Assign file permissions
@@ -474,6 +477,7 @@ Description: Open source nodifications based on game engine version developed by
 
 ```bash
 nano -w postinst
+chmod 775 postinst
 ```
 <pre>
 #!/bin/bash
@@ -484,6 +488,7 @@ if [ "$1" = "configure" ] && [ -x "`which update-desktop-database 2>/dev/null`" 
 
 ```bash
 nano -w postrm
+chmod 775 postrm
 ```
 <pre>
 #!/bin/bash
@@ -494,6 +499,7 @@ if [ -x "`which update-desktop-database 2>/dev/null`" ] ; then update-desktop-da
 
 Let's calculate the md5 sums of the files in the package.
 ```bash
+cd ../
 md5deep -rl usr > DEBIAN/md5sums
 ```
 Assign file permissions
