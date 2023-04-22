@@ -247,7 +247,6 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
 Pre-Depends:
 Conflicts: serioussamclassic
@@ -341,7 +340,7 @@ Assign file permissions
 
 ```bash
 cd ../
-sudo chown -R root:root serioussamclassic-vk-1.10.4-1_buster13_amd6
+sudo chown -R root:root serioussamclassic-vk-1.10.4-1_buster13_amd64
 ```
 Let's build a deb package.
 
@@ -385,7 +384,6 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamClassic-VK.git
 Pre-Depends:
 Recommends: mangohud
@@ -421,7 +419,7 @@ Assign file permissions
 
 ```bash
 cd ../
-sudo chown -R root:root serioussamclassic-xplus-1.10.4-1_buster13_amd6
+sudo chown -R root:root serioussamclassic-xplus-1.10.4-1_buster13_amd64
 ```
 Let's build a deb package.
 
@@ -461,7 +459,6 @@ Section: games
 Priority: optional
 Installed-Size: 12600
 Maintainer: tx00100xt <tx00100xt@yandex.ru>
-Architecture: amd64
 Homepage: https://github.com/tx00100xt/SeriousSamAlphaRemake.git
 Pre-Depends:
 Recommends: mangohud
@@ -497,7 +494,7 @@ Assign file permissions
 
 ```bash
 cd ../
-sudo chown -R root:root serioussamclassic-alpha-1.10.4-1_buster13_amd6
+sudo chown -R root:root serioussamclassic-alpha-1.10.4-1_buster13_amd64
 ```
 Let's build a deb package.
 
