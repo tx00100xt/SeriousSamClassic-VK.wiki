@@ -8,6 +8,10 @@
 
 * **hud_bShowScore** - Allows you to remove the top line in the HUD with the number of score . Disabled by default.
 
+* **gfx_vk_iPresentMode** - What present mode to use: 0=FIFO, 1=Mailbox, 2=Immediate
+
+* **gfx_vk_iMSAA** - MSAA: 0=1x, 1=2x, 2=4x, 3=8x
+
 ### New startup commands: 
 
 * **+prtable** - Enables full portable mode for Linux. All saves, recorded demo files, settings files will be saved in the root directory of the game.
