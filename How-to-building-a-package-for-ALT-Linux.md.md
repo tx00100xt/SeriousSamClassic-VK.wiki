@@ -226,12 +226,12 @@ Url: https://github.com/tx00100xt/SeriousSamClassic-VK
 Source: %name-%version.tar.gz
 Source1: serioussam.png
 
-BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed bison flex
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed nasm bison flex
 BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
 BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools libvulkan-devel
 Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 libvulkan1 vulkan-validation-layers sed awk
 Conflicts: serioussamclassic 
-ExclusiveArch: %ix86 %{arm} x86_64 e2k
+ExclusiveArch: %ix86 %{arm} x86_64 aarch64 e2k
 
 %description
 Open source game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
@@ -438,12 +438,12 @@ Group: Games/Arcade
 Url: https://github.com/tx00100xt/SeriousSamClassic
 Source: %name-%version.tar.gz
 
-BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed nasm bison flex
 BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
 BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools
-Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 sed awk
 Requires(pre): /usr/bin/serioussam  /usr/bin/serioussamse
-ExclusiveArch: %ix86 %{arm} x86_64 e2k
+ExclusiveArch: %ix86 %{arm} x86_64 aarch64 e2k
 
 %description 
 Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
@@ -565,12 +565,12 @@ Group: Games/Arcade
 Url: https://github.com/tx00100xt/SeriousSamAlphaRemake
 Source: %name-%version.tar.gz
 
-BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed nasm bison flex
 BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
 BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools
-Requires: glibc libstdc++ zlib libogg libvorbis libSDL2
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 sed awk
 Requires(pre): /usr/bin/serioussam  /usr/bin/serioussamse
-ExclusiveArch: %ix86 %{arm} x86_64 e2k
+ExclusiveArch: %ix86 %{arm} x86_64 aarch64 e2k
 
 %description 
 Open source nodifications based on game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
