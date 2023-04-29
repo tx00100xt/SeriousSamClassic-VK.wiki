@@ -2,7 +2,7 @@
 
 #### Installing dependencies
 ```bash 
-sudo apt-get install build-essential libsdl2-dev cmake libvorbis-dev flex bison git libxxhash-dev
+sudo apt-get install build-essential libsdl2-dev cmake libvorbis-dev flex bison nasm git libxxhash-dev
 sudo apt-get install libvulkan1 libvulkan-dev vulkan-validationlayers vulkan-validationlayers-dev
 ```
 #### Getting the source code
