@@ -140,6 +140,7 @@
 Если вы выбрали второй рекомендуемый вариант, то добавьте в постустановочный скрипт дополнительные строки:
 ```bash 
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 mkdir -p $HOME_DIR/.local/share/Serious-Engine
@@ -217,10 +218,10 @@ Url: https://github.com/tx00100xt/SeriousSamClassic-VK
 Source: %name-%version.tar.gz
 Source1: serioussam.png
 
-BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed bison flex
 BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
 BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools libvulkan-devel
-Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 libvulkan1 vulkan-validation-layers
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 libvulkan1 vulkan-validation-layers sed awk
 Conflicts: serioussamclassic 
 ExclusiveArch: %ix86 %{arm} x86_64 e2k
 
@@ -390,6 +391,7 @@ install -D -m0755 ./SamTFE/SE1_10b.gro %buildroot%_datadir/serioussamse/
 %post
 
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 mkdir -p $HOME_DIR/.local/share/Serious-Engine
@@ -403,6 +405,7 @@ update-desktop-database
 %postun
 
 USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
 rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
