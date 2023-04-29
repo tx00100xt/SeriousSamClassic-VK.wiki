@@ -159,7 +159,7 @@ chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
 
 Установим следующие пакеты:
 ```bash 
-sudo apt-get install git rpm-utils rpm-build rpm-build-licenses
+sudo apt-get install git rpm-utils rpm-build rpm-build-licenses flex
 ```
 Создадим пользователя из под которого будем собирать пакеты:
 ```bash 
@@ -177,7 +177,7 @@ nano -w .rpmmacros
 Создадим каталоги для сборки пакетов:
 ```bash 
 mkdir RPM
-mkdir RPM/{BUILD,RPMS.SRPMS,SPECS,SOURCES}
+mkdir RPM/{BUILD,RPMS,SRPMS,SPECS,SOURCES}
 ```
 Склонируем репозитории:
 ```bash 
