@@ -214,7 +214,7 @@ cp -rf serioussam.png RPM/SOURCES
 nano -w RPM/SPECS/serioussamclassic-vk.spec
 ```
 ```bash 
-%set_verify_elf_method unresolved=relaxed
+%set_verify_elf_method unresolved=relaxed,textrel=relaxed
 Name: serioussamclassic-vk
 Summary: Serious Sam Classic native Linux version
 License: GPL2
@@ -226,12 +226,12 @@ Url: https://github.com/tx00100xt/SeriousSamClassic-VK
 Source: %name-%version.tar.gz
 Source1: serioussam.png
 
-BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed nasm bison flex
-BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed flex bison
+BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel nasm
 BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools libvulkan-devel
-Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 libvulkan1 vulkan-validation-layers sed awk
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 libvulkan1 vulkan-validation-layers awk sed
 Conflicts: serioussamclassic 
-ExclusiveArch: %ix86 %{arm} x86_64 aarch64 e2k
+ExclusiveArch: %ix86 %{arm} aarch64 x86_64 e2k
 
 %description
 Open source game engine version developed by Croteam for Serious Sam Classic (Windows, Linux, FreeBSD, Raspberry Pi OS)
@@ -256,7 +256,7 @@ echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
 # standart i586 build
-%ifarch i586
+%ifarch %ix86
 echo "ALT Linux arch i586"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
 echo "CMAKE_ARGS $CMAKE_ARGS"
@@ -273,7 +273,7 @@ else echo "Unknown model PI"; exit 1; fi
 
 # e2k
 %ifarch e2k
-echo "ALT Linux arch x86_64"
+echo "ALT Linux arch e2k"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
 echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
@@ -438,10 +438,10 @@ Group: Games/Arcade
 Url: https://github.com/tx00100xt/SeriousSamClassic
 Source: %name-%version.tar.gz
 
-BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed nasm bison flex
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed flex bison
 BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
 BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools
-Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 sed awk
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 awk sed
 Requires(pre): /usr/bin/serioussam  /usr/bin/serioussamse
 ExclusiveArch: %ix86 %{arm} x86_64 aarch64 e2k
 
@@ -472,7 +472,7 @@ echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
 # standart i586 build
-%ifarch i586
+%ifarch %ix86
 echo "ALT Linux arch i686"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
 echo "CMAKE_ARGS $CMAKE_ARGS"
@@ -489,7 +489,7 @@ else echo "Unknown model PI"; exit 1; fi
 
 # e2k
 %ifarch e2k
-echo "ALT Linux arch x86_64"
+echo "ALT Linux arch e2k"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
 echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
@@ -565,10 +565,10 @@ Group: Games/Arcade
 Url: https://github.com/tx00100xt/SeriousSamAlphaRemake
 Source: %name-%version.tar.gz
 
-BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed nasm bison flex
+BuildRequires: cmake libstdc++-devel-static rpm-macros-cmake sed flex bison
 BuildRequires: zlib-devel libogg-devel libvorbis-devel glibc-devel
 BuildRequires: gcc-c++ python3-dev libSDL2-devel ImageMagick-tools
-Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 sed awk
+Requires: glibc libstdc++ zlib libogg libvorbis libSDL2 awk sed
 Requires(pre): /usr/bin/serioussam  /usr/bin/serioussamse
 ExclusiveArch: %ix86 %{arm} x86_64 aarch64 e2k
 
@@ -599,7 +599,7 @@ echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
 # standart i586 build
-%ifarch i586
+%ifarch %ix86
 echo "ALT Linux arch i686"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_C_FLAGS=-mmmx -DCMAKE_CXX_FLAGS=-mmmx -DUSE_I386_NASM_ASM=TRUE"
 echo "CMAKE_ARGS $CMAKE_ARGS"
@@ -616,7 +616,7 @@ else echo "Unknown model PI"; exit 1; fi
 
 # e2k
 %ifarch e2k
-echo "ALT Linux arch x86_64"
+echo "ALT Linux arch e2k"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr"
 echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
