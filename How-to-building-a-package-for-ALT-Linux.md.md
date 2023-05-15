@@ -687,6 +687,11 @@ apt-get install serioussamclassic-alpha-1.10.4-alt1.x86_64.rpm
 
 #### Получение данных Aplha Remake
 
+```bash
+wget https://archive.org/download/serious-sam-alpha-remake-mod-data/SeriousSamAlphaRemake_v1.5.7z
+7z x -o~/.local/share/Serious-Engine/serioussam SeriousSamAlphaRemake_v1.5.7z
+```
+или
 ```bash 
 for var in a b c d; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTFE-SSA/SeriousSamAlphaRemake_v1.5.tar.xz.parta$var; done; cat SeriousSamAlphaRemake_v1.5.tar.xz.part* > SeriousSamAlphaRemake_v1.5.tar.xz
 ```
@@ -703,6 +708,14 @@ rm -rf Mods
 #### Получение данных XPLUS
 
 
+```bash 
+wget https://archive.org/download/sam-tfe-xplus/SamTFE-XPLUS.tar.xz
+tar -xJvpf SamTFE-XPLUS.tar.xz -C SeriousSamClassic-VK/SamTFE
+
+wget https://archive.org/download/sam-tse-xplus/SamTSE-XPLUS.tar.xz
+tar -xJvpf SamTSE-XPLUS.tar.xz -C SeriousSamClassic-VK/SamTSE
+```
+или
 ```bash 
 for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTFE-XPLUS/SamTFE-XPLUS.tar.xz.parta$var; done; cat SamTFE-XPLUS.tar.xz.part* > SamTFE-XPLUS.tar.xz
 
