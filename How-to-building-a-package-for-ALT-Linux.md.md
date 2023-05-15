@@ -710,10 +710,8 @@ rm -rf Mods
 
 ```bash 
 wget https://archive.org/download/sam-tfe-xplus/SamTFE-XPLUS.tar.xz
-tar -xJvpf SamTFE-XPLUS.tar.xz -C SeriousSamClassic-VK/SamTFE
 
 wget https://archive.org/download/sam-tse-xplus/SamTSE-XPLUS.tar.xz
-tar -xJvpf SamTSE-XPLUS.tar.xz -C SeriousSamClassic-VK/SamTSE
 ```
 или
 ```bash 
