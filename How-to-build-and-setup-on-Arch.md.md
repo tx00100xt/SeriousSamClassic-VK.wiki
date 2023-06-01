@@ -16,7 +16,7 @@ wget https://aur.archlinux.org/cgit/aur.git/snapshot/serioussam-vk.tar.gz
 tar -xzvpf serioussam-vk.tar.gz
 cd serioussam-vk
 makepkg
-sudo pacman -U serioussam-vk-1.10.4-7-x86_64.pkg.tar.zst
+sudo pacman -U serioussam-vk-1.10.4-8-x86_64.pkg.tar.zst
 ```
 #### Download serioussam-alpha snapshot
 ```bash 
