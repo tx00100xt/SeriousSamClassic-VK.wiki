@@ -222,9 +222,9 @@ rm -rf serioussamclassic-alpha-1.5.2/.gi*
 ```
 Создадим архивы:
 ```bash 
-tar -czvf RPM/SOURCES/serioussamclassic-vk-1.10.4.tar.gz serioussamclassic-vk-1.10.5
-tar -czvf RPM/SOURCES/serioussamclassic-xplus-1.10.4.tar.gz serioussamclassic-xplus-1.10.5
-tar -czvf RPM/SOURCES/serioussamclassic-alpha-1.5.1.tar.gz serioussamclassic-alpha-1.5.2
+tar -czvf RPM/SOURCES/serioussamclassic-vk-1.10.5.tar.gz serioussamclassic-vk-1.10.5
+tar -czvf RPM/SOURCES/serioussamclassic-xplus-1.10.5.tar.gz serioussamclassic-xplus-1.10.5
+tar -czvf RPM/SOURCES/serioussamclassic-alpha-1.5.2.tar.gz serioussamclassic-alpha-1.5.2
 ```
 Скопируем туда же файл иконки:
 ```bash 
@@ -736,7 +736,7 @@ rm -rf Mods
 #### Steam-версия.
 
 Если у вас есть цифровая копия игры в Steam, то ресурсы можно найти в
-~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (каталог установки игры Steam по умолчанию в Linux).
+~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (каталог установки игры Steam по умолчанию в Linux).
 
 ```bash 
 cd SeriousSamClassic
