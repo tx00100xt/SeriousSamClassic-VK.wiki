@@ -10,7 +10,7 @@ git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git
 В файлах SeriousSamClassic-VK/SamTFE/Sources/CMakeLists.txt , SeriousSamClassic-VK/SamTFE/Sources/CMakeLists.txt и
 SeriousSamAlphaRemake/Sources/CMakeLists.txt можно заменить march=native на mtune=[<Модель>](https://www.altlinux.org/Модели_процессоров_Эльбрус) и выставить оптимизацию [-O3](https://www.altlinux.org/Эльбрус/оптимизация)
 
-#### Потом получим архивы с контентом модов и распакуем их в клонированый репозиторий.
+#### Потом получим архивы с контентом модов и распакуем их в клонированный репозиторий.
 
 Получим данные для модификации Serious Sam Alpha Remake:
 
@@ -43,45 +43,24 @@ for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/
 tar -xJvpf SamTSE-XPLUS.tar.xz -C SamTSE
 ```
 
-#### Далее соберём исполняемые файлы и библиотеки для игры Serious Sam The First Encounter вместе с модификацией XPLUS:
+#### Далее соберём исполняемые файлы и библиотеки для игры Serious Sam вместе с модификацией XPLUS:
 
 ```bash 
-cd SeriousSamClassic-VK/SamTFE/Sources
+cd SeriousSamClassic-VK
 mkdir build
 mkdir build-xplus
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE ..
-make ecc
+cmake ..
 make -j8
 make install
 cd ..
 cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DTFE=TRUE -DXPLUS=TRUE ..
-make ecc
+cmake -DXPLUS=TRUE ..
 make -j8
 make install
 ```
 
-#### Далее соберём исполняемые файли и библиотеки для игры Serious Sam The Second Encounter вместе с модификацией XPLUS:
-
-```bash 
-cd SeriousSamClassic-VK/SamTSE/Sources
-mkdir build
-mkdir build-xplus
-cd build
-cmake -DCMAKE_BUILD_TYPE=Release ..
-make ecc
-make -j8
-make install
-cd ..
-cd build-xplus
-cmake -DCMAKE_BUILD_TYPE=Release -DXPLUS=TRUE ..
-make ecc
-make -j8
-make install
-```
-
-#### Далее соберём  и библиотеки для модификациии Serious Sam Alpha Remake:
+#### Далее соберём  и библиотеки для модификации Serious Sam Alpha Remake:
 
 ```bash 
 cd SeriousSamAlphaRemake/Sources
@@ -105,8 +84,8 @@ make -j8
 
 ```bash 
 cd SeriousSamClassic-VK
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} SamTFE
-cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} SamTSE
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/" SamTFE
+rsync --progress -rh "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/" SamTSE
 ```
 ##### GOG-версия.
 
@@ -145,4 +124,4 @@ run_game.sh
 ```bash
 run_game_hud.sh
 ```
-если вам нужнен мониторинг MangoHUD.
+если вам нужен мониторинг MangoHUD.
