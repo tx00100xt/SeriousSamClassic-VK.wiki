@@ -147,7 +147,10 @@
 /usr/share/serioussamse/SE1_10b.gro — для TSE
 </pre>
 Если вы выбрали второй рекомендуемый вариант, то добавьте в постустановочный скрипт дополнительные строки:
+(Примечание: не нужно начиная с версии 1.10.5)  
 ```bash 
+%post
+
 USER_NAME=$(logname)
 if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
 USER_GROUP=$(id -gn $USER_NAME)
@@ -158,6 +161,15 @@ mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
 cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
 cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
 chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
+```
+```bash
+%postun
+
+USER_NAME=$(logname)
+if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
+HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
+rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
+rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 ```
 В качестве примера при создании пакетов и размещении данных мы выберем второй вариант рекомендуемого расположения.
 * Примечание: [Вы можете скачать готовые пакеты rpm и шаблоны для сборки пакетов rpm здесь.](https://github.com/tx00100xt/serioussam-packages)
@@ -198,21 +210,21 @@ apt-get install cmake gcc-c++ libSDL2-devel libogg-devel libstdc++-devel-static 
 ```
 Склонируем репозитории:
 ```bash 
-git clone https://github.com/tx00100xt/SeriousSamClassic-VK.git serioussamclassic-vk-1.10.4
-git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-xplus-1.10.4
-git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git serioussamclassic-alpha-1.5.1
+git clone https://github.com/tx00100xt/SeriousSamClassic-VK.git serioussamclassic-vk-1.10.5
+git clone https://github.com/tx00100xt/SeriousSamClassic.git serioussamclassic-xplus-1.10.5
+git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git serioussamclassic-alpha-1.5.2
 ```
 Уберем лишнее:
 ```bash 
-rm -rf serioussamclassic-vk-1.10.4/.gi*
-rm -rf serioussamclassic-xplus-1.10.4/.gi*
-rm -rf serioussamclassic-alpha-1.5.1/.gi*
+rm -rf serioussamclassic-vk-1.10.5/.gi*
+rm -rf serioussamclassic-xplus-1.10.5/.gi*
+rm -rf serioussamclassic-alpha-1.5.2/.gi*
 ```
 Создадим архивы:
 ```bash 
-tar -czvf RPM/SOURCES/serioussamclassic-vk-1.10.4.tar.gz serioussamclassic-vk-1.10.4
-tar -czvf RPM/SOURCES/serioussamclassic-xplus-1.10.4.tar.gz serioussamclassic-xplus-1.10.4
-tar -czvf RPM/SOURCES/serioussamclassic-alpha-1.5.1.tar.gz serioussamclassic-alpha-1.5.1
+tar -czvf RPM/SOURCES/serioussamclassic-vk-1.10.4.tar.gz serioussamclassic-vk-1.10.5
+tar -czvf RPM/SOURCES/serioussamclassic-xplus-1.10.4.tar.gz serioussamclassic-xplus-1.10.5
+tar -czvf RPM/SOURCES/serioussamclassic-alpha-1.5.1.tar.gz serioussamclassic-alpha-1.5.2
 ```
 Скопируем туда же файл иконки:
 ```bash 
@@ -227,7 +239,7 @@ nano -w RPM/SPECS/serioussamclassic-vk.spec
 Name: serioussamclassic-vk
 Summary: Serious Sam Classic native Linux version
 License: GPL2
-Version: 1.10.4
+Version: 1.10.5
 Release: alt1
 
 Group: Games/Arcade
@@ -406,26 +418,9 @@ install -D -m0755 ./SamTFE/SE1_10b.gro %buildroot%_datadir/serioussamse/
 %_iconsdir/hicolor/*/apps/serioussam.png
 
 %post
-
-USER_NAME=$(logname)
-if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
-USER_GROUP=$(id -gn $USER_NAME)
-HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-mkdir -p $HOME_DIR/.local/share/Serious-Engine
-mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussam
-mkdir -p $HOME_DIR/.local/share/Serious-Engine/serioussamse
-cp -rf /usr/share/serioussam/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussam
-cp -rf /usr/share/serioussamse/SE1_10b.gro $HOME_DIR/.local/share/Serious-Engine/serioussamse
-chown -R $USER_NAME:$USER_GROUP $HOME_DIR/.local/share/Serious-Engine
 update-desktop-database
 
 %postun
-
-USER_NAME=$(logname)
-if test -z "$USER_NAME" ; then USER_NAME=$(loginctl user-status|awk 'NR==1{print $1}')  ; fi
-HOME_DIR=$(cat /etc/passwd | grep $USER_NAME |  sed -r 's!^[^/]+!!' | sed -r 's/:.+//')
-rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussam/SE1_10b.gro
-rm -rf $HOME_DIR/.local/share/Serious-Engine/serioussamse/SE1_10b.gro
 update-desktop-database
 
 %%changelog
@@ -440,7 +435,7 @@ nano -w RPM/SPECS/serioussamclassic-xplus.spec
 Name: serioussamclassic-xplus
 Summary: Serious Sam Classic native Linux modification
 License: GPL2
-Version: 1.10.4
+Version: 1.10.5
 Release: alt1
 
 Group: Games/Arcade
@@ -567,7 +562,7 @@ nano -w RPM/SPECS/serioussamclassic-alpha.spec
 Name: serioussamclassic-alpha
 Summary: Serious Sam Classic native Linux modification
 License: GPL2
-Version: 1.5.1
+Version: 1.5.2
 Release: alt1
 
 Group: Games/Arcade
@@ -683,9 +678,9 @@ exit
 ```
 Устанавливаем пакеты:
 ```bash 
-apt-get install serioussamclassic-vk-1.10.4-alt1.x86_64.rpm
-apt-get install serioussamclassic-xplus-1.10.4-alt1.x86_64.rpm
-apt-get install serioussamclassic-alpha-1.10.4-alt1.x86_64.rpm
+apt-get install serioussamclassic-vk-1.10.5-alt1.x86_64.rpm
+apt-get install serioussamclassic-xplus-1.10.5-alt1.x86_64.rpm
+apt-get install serioussamclassic-alpha-1.10.5-alt1.x86_64.rpm
 ```
 После установки нужно скопировать игровые данные в директории, которые мы выбрали.
 
