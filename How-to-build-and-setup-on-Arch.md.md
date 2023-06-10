@@ -16,7 +16,7 @@ wget https://aur.archlinux.org/cgit/aur.git/snapshot/serioussam-vk.tar.gz
 tar -xzvpf serioussam-vk.tar.gz
 cd serioussam-vk
 makepkg
-sudo pacman -U serioussam-vk-1.10.4-8-x86_64.pkg.tar.zst
+sudo pacman -U serioussam-vk-1.10.5-2-x86_64.pkg.tar.zst
 ```
 #### Download serioussam-alpha snapshot
 ```bash 
@@ -36,12 +36,11 @@ To start the game, you'll need the original resurces of a licensed copy of Serio
 #### Steam version. 
 
 If you have a digital copy of the game on Steam then the resources can be found in 
-~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
+~/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/ (the default Steam game installation directory on Linux).
 
 ```bash 
-cd SeriousSamClassic
-sudo cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} /usr/share/serioussam/SamTFE
-sudo cp -vfr "~/.local/share/Steam/SteamApps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} /usr/share/serioussam/SamTSE
+sudo cp -vfr "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The First Encounter/"{*.gro,Levels,Help} /usr/share/serioussam
+sudo cp -vfr "$HOME/.local/share/Steam/steamapps/common/Serious Sam Classic The Second Encounter/"{*.gro,Levels,Help} /usr/share/serioussamse
 ```
 
 #### GOG version.
@@ -57,12 +56,12 @@ to a home directory and run the following commands:
 
 ```bash 
 innoextract --gog setup_serious_sam_the_first_encounter_2.0.0.10.exe
-sudo cp -vfr "app/"{*.gro,Levels,Help} /usr/share/serioussam/SamTFE
+sudo cp -vfr "app/"{*.gro,Levels,Help} /usr/share/serioussam
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
 innoextract --gog setup_serious_sam_the_second_encounter_2.1.0.8.exe
-sudo cp -vfr "app/"{*.gro,Levels,Help} /usr/share/serioussam/SamTSE
+sudo cp -vfr "app/"{*.gro,Levels,Help} /usr/share/serioussamse
 rm setup_serious_sam_the_first_encounter_2.0.0.10.exe
 rm -rf app
 rm -rf tmp
@@ -72,7 +71,7 @@ rm -rf commonappdata
 
 If you bought a physical copy of the game and you have an ISO of your disk, you can unpack the resources with the any archive manager. 
 Game resources are located in the Install directory of the disk. Just copy all the *.gro files from there, 
-as well as the Levels directory to directories /usr/share/serioussam/SamTFE/ and /usr/share/serioussam/SamTSE/, respectively, for games Serious Sam: The First Encounter and Serious Sam: The Second Encounter.
+as well as the Levels directory to directories /usr/share/serioussam and /usr/share/serioussamse, respectively, for games Serious Sam: The First Encounter and Serious Sam: The Second Encounter.
 
 #### Launching the game.
 
