@@ -263,6 +263,7 @@ $HOME/.local/share/Serious-Engine/serioussam   - for Serious Sam: The First Enco
 $HOME/.local/share/Serious-Engine/serioussamse - for Serious Sam: The Second Encounter
 
 %prep
+
 %autosetup
 
 %build
@@ -281,13 +282,18 @@ CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_
 echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
-# for raspberry pi 3b/4
+# for raspberry pi4
 %ifarch aarch64
 MODEL_PI=$(cat /proc/cpuinfo | grep Model)
-if [[ $MODEL_PI = *"Raspberry Pi 3 Model B"* ]] || [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
+if [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE -DRPI4=TRUE"
-echo "CMAKE_ARGS $CMAKE_ARGS"  
-else echo "Unknown model PI"; exit 1; fi
+echo "CMAKE_ARGS $CMAKE_ARGS"
+echo "Build for model Raspberry Pi4"
+else
+echo "CMAKE_ARGS $CMAKE_ARGS"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE"
+echo "Stadart aarch64 build"
+fi
 %endif
 
 NCPU=`cat /proc/cpuinfo |grep vendor_id |wc -l`
@@ -301,22 +307,12 @@ fi
 echo "Cores: $NCPU"
 
 find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
-rm -rf ./SamTFE/Sources/%_arch-fc38-linux
-mkdir ./SamTFE/Sources/%_arch-fc38-linux
-cd $_
-cmake .. $CMAKE_ARGS -DTFE=TRUE
-make ecc
-make -j$NCPU
-cd ../../../
 
-find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
-rm -rf ./SamTSE/Sources/%_arch-fc38-linux
-mkdir ./SamTSE/Sources/%_arch-fc38-linux
+rm -rf %_arch-fc38-linux
+mkdir %_arch-fc38-linux
 cd $_
 cmake .. $CMAKE_ARGS
-make ecc
 make -j$NCPU
-cd ../../../
 
 %install
 mkdir -p %buildroot%_bindir
@@ -362,29 +358,28 @@ convert %SOURCE1 -scale ${N}x${N} $N.png;
 install -D -m 0644 $N.png %buildroot%_datadir/icons/hicolor/${N}x${N}/apps/serioussam.png
 done
 
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/serioussam %buildroot%_bindir
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/serioussam-ded %buildroot%_bindir
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/serioussam-mkfont %buildroot%_bindir
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/serioussam %buildroot%_bindir
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/serioussam-ded %buildroot%_bindir
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/serioussam-mkfont %buildroot%_bindir
 
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/Debug/libEngine.so %buildroot%_libdir/
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/Debug/libGame.so %buildroot%_libdir/serioussam
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/Debug/libEntities.so %buildroot%_libdir/serioussam
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/Debug/libShaders.so %buildroot%_libdir/serioussam
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/Debug/libamp11lib.so %buildroot%_libdir/serioussam
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/Debug/libEngine.so %buildroot%_libdir/
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/Debug/libGame.so %buildroot%_libdir/serioussam
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/Debug/libEntities.so %buildroot%_libdir/serioussam
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/Debug/libShaders.so %buildroot%_libdir/serioussam
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/Debug/libamp11lib.so %buildroot%_libdir/serioussam
 
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/serioussamse %buildroot%_bindir
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/serioussamse-ded %buildroot%_bindir
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/serioussamse-mkfont %buildroot%_bindir
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/serioussamse %buildroot%_bindir
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/serioussamse-ded %buildroot%_bindir
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/serioussamse-mkfont %buildroot%_bindir
 
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/Debug/libEngineMP.so %buildroot%_libdir/
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/Debug/libGameMP.so %buildroot%_libdir/serioussamse
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/Debug/libEntitiesMP.so %buildroot%_libdir/serioussamse
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/Debug/libShaders.so %buildroot%_libdir/serioussamse
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/Debug/libamp11lib.so %buildroot%_libdir/serioussamse
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/Debug/libEngineMP.so %buildroot%_libdir/
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/Debug/libGameMP.so %buildroot%_libdir/serioussamse
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/Debug/libEntitiesMP.so %buildroot%_libdir/serioussamse
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/Debug/libShaders.so %buildroot%_libdir/serioussamse
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/Debug/libamp11lib.so %buildroot%_libdir/serioussamse
 
 install -D -m0755 ./SamTFE/SE1_10b.gro %buildroot%_datadir/serioussam/
 install -D -m0755 ./SamTSE/SE1_10b.gro %buildroot%_datadir/serioussamse/
-
 
 %files
 
@@ -425,7 +420,8 @@ update-desktop-database
 
 %changelog
 * Mon Apr 24 2023 tx00100xt initial SPEC file.
-- 
+-
+
 ```
 ```bash
 nano -w  rpmbuild/SPECS/serioussamclassic-xplus.spec
@@ -479,13 +475,18 @@ CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_
 echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
-# for raspberry pi 3b/4
+# for raspberry pi4
 %ifarch aarch64
 MODEL_PI=$(cat /proc/cpuinfo | grep Model)
-if [[ $MODEL_PI = *"Raspberry Pi 3 Model B"* ]] || [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
+if [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE -DRPI4=TRUE"
-echo "CMAKE_ARGS $CMAKE_ARGS"  
-else echo "Unknown model PI"; exit 1; fi
+echo "CMAKE_ARGS $CMAKE_ARGS"
+echo "Build for model Raspberry Pi4"
+else
+echo "CMAKE_ARGS $CMAKE_ARGS"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE"
+echo "Stadart aarch64 build"
+fi
 %endif
 
 NCPU=`cat /proc/cpuinfo |grep vendor_id |wc -l`
@@ -499,34 +500,21 @@ fi
 echo "Cores: $NCPU"
 
 find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
-rm -rf ./SamTFE/Sources/%_arch-fc38-linux
-mkdir ./SamTFE/Sources/%_arch-fc38-linux
+rm -rf ./%_arch-fc38-linux
+mkdir ./%_arch-fc38-linux
 cd $_
-cp -vfr ../Entities/PlayerWeaponsHD.es ../Entities/PlayerWeapons.es
-cmake .. $CMAKE_ARGS -DTFE=TRUE
-make ecc
+cmake .. $CMAKE_ARGS -DXPLUS=TRUE
 make -j$NCPU
-cd ../../../
-
-find . -name "CMakeLists.txt" -exec sed -i 's/-march=native/-mtune=generic/g' {} +
-rm -rf ./SamTSE/Sources/%_arch-fc38-linux
-mkdir ./SamTSE/Sources/%_arch-fc38-linux
-cd $_
-cp -vfr ../EntitiesMP/PlayerWeaponsHD.es ../EntitiesMP/PlayerWeapons.es
-cmake .. $CMAKE_ARGS
-make ecc
-make -j$NCPU
-cd ../../../
 
 %install
 mkdir -p %buildroot%_libdir/{serioussam,serioussam/Mods,serioussam/Mods/XPLUS}
 mkdir -p %buildroot%_libdir/{serioussamse,serioussamse/Mods,serioussamse/Mods/XPLUS}
 
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/Debug/libGame.so %buildroot%_libdir/serioussam/Mods/XPLUS
-install -D -m0755 ./SamTFE/Sources/%_arch-fc38-linux/Debug/libEntities.so %buildroot%_libdir/serioussam/Mods/XPLUS
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/Debug/libGame.so %buildroot%_libdir/serioussam/Mods/XPLUS
+install -D -m0755 ./%_arch-fc38-linux/SamTFE/Sources/Debug/libEntities.so %buildroot%_libdir/serioussam/Mods/XPLUS
 
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/Debug/libGameMP.so %buildroot%_libdir/serioussamse/Mods/XPLUS
-install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/Debug/libEntitiesMP.so %buildroot%_libdir/serioussamse/Mods/XPLUS
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/Debug/libGameMP.so %buildroot%_libdir/serioussamse/Mods/XPLUS
+install -D -m0755 ./%_arch-fc38-linux/SamTSE/Sources/Debug/libEntitiesMP.so %buildroot%_libdir/serioussamse/Mods/XPLUS
 
 %files
 
@@ -542,6 +530,7 @@ install -D -m0755 ./SamTSE/Sources/%_arch-fc38-linux/Debug/libEntitiesMP.so %bui
 %changelog
 * Mon Apr 24 2023 tx00100xt initial SPEC file.
 - 
+
 ```
 ```bash
 nano -w  rpmbuild/SPECS/serioussamclassic-alpha.spec
@@ -595,13 +584,18 @@ CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_
 echo "CMAKE_ARGS $CMAKE_ARGS"
 %endif
 
-# for raspberry pi 3b/4
+# for raspberry pi4
 %ifarch aarch64
 MODEL_PI=$(cat /proc/cpuinfo | grep Model)
-if [[ $MODEL_PI = *"Raspberry Pi 3 Model B"* ]] || [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
+if [[ $MODEL_PI = *"Raspberry Pi 4"* ]]; then echo $MODEL_PI;
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE -DRPI4=TRUE"
-echo "CMAKE_ARGS $CMAKE_ARGS"  
-else echo "Unknown model PI"; exit 1; fi
+echo "CMAKE_ARGS $CMAKE_ARGS"
+echo "Build for model Raspberry Pi4"
+else
+echo "CMAKE_ARGS $CMAKE_ARGS"
+CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=/usr -DUSE_I386_NASM_ASM=FALSE"
+echo "Stadart aarch64 build"
+fi
 %endif
 
 NCPU=`cat /proc/cpuinfo |grep vendor_id |wc -l`
