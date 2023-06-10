@@ -7,16 +7,22 @@ To build under Arch Linux, you should use the package serioussam from AUR.
 sudo pacman -S --needed base-devel
 sudo pacman -S cmake git wget sdl2 nasm zlib libogg libvorbis vulkan-headers vulkan-validation-layers
 ```
-#### Download serioussam snapshot
+#### Download serioussam-vk and serioussam-xplus snapshot
 ```bash 
 wget https://aur.archlinux.org/cgit/aur.git/snapshot/serioussam-vk.tar.gz
+wget https://aur.archlinux.org/cgit/aur.git/snapshot/serioussam-xplus.tar.gz
 ```
 #### Unpack and build
 ```bash 
 tar -xzvpf serioussam-vk.tar.gz
+tar -xzvpf serioussam-xplus.tar.gz
 cd serioussam-vk
 makepkg
 sudo pacman -U serioussam-vk-1.10.5-2-x86_64.pkg.tar.zst
+cd ..
+cd serioussam-xplus
+makepkg
+sudo pacman -U serioussam-xplus-1.10.5-1-x86_64.pkg.tar.zst
 ```
 #### Download serioussam-alpha snapshot
 ```bash 
