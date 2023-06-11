@@ -219,6 +219,9 @@ git clone https://github.com/tx00100xt/SeriousSamAlphaRemake.git serioussamclass
 rm -rf serioussamclassic-vk-1.10.5/.gi*
 rm -rf serioussamclassic-xplus-1.10.5/.gi*
 rm -rf serioussamclassic-alpha-1.5.2/.gi*
+rm -rf serioussamclassic-vk-1.10.5/Images
+rm -rf serioussamclassic-xplus-1.10.5/Images
+rm -rf serioussamclassic-alpha-1.5.2/Images
 ```
 Создадим архивы:
 ```bash 
