@@ -670,7 +670,7 @@ exit
 ```bash 
 apt-get install serioussamclassic-vk-1.10.5-alt1.x86_64.rpm
 apt-get install serioussamclassic-xplus-1.10.5-alt1.x86_64.rpm
-apt-get install serioussamclassic-alpha-1.10.5-alt1.x86_64.rpm
+apt-get install serioussamclassic-alpha-1.5.2-alt1.x86_64.rpm
 ```
 После установки нужно скопировать игровые данные в директории, которые мы выбрали.
 
