@@ -12,9 +12,15 @@
 
 * **gfx_vk_iMSAA** - MSAA: 0=1x, 1=2x, 2=4x, 3=8x
 
+* **gam_bFixIlluminationsMetod** - Fix a bug with texture highlighting in the First Encounter.
+  - 0 - none.
+  - 1 - fix textrure settings.
+  - 2 - create additional lighting (better) . Setting by default.
+
 ### New startup commands: 
 
 * **+prtable** - Enables full portable mode for Linux. All saves, recorded demo files, settings files will be saved in the root directory of the game.
 
 
-* **Note:** The complete list of game console commands and variables is stored in [Help/ShellSymbols.txt](https://github.com/tx00100xt/SeriousSamClassic-VK/blob/main/SamTFE/Help/ShellSymbols.txt)
+### Note:
+The complete list of game console commands and variables is stored in [Help/ShellSymbols.txt](https://github.com/tx00100xt/SeriousSamClassic-VK/blob/main/SamTFE/Help/ShellSymbols.txt)
