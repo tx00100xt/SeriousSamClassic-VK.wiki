@@ -13,7 +13,10 @@ To start the game, use the application menu. To start Serious Sam Classic The Fi
 ```
 flatpak run io.itch.tx00100xt.SeriousSamClassic-VK
 ```
-
+To start Serious Sam Classic The Second Encounter, you can also use the command:  
+```
+flatpak run --command=serioussamse io.itch.tx00100xt.SeriousSamClassic-VK
+```
 At the time of the release of games Serious Sam Classic The First Encounter and Serious Sam Classic The Second Encounter, there was no Vulcan support. If you need Vulcan render settings from the menu, then copy directories **SamTFE/Scripts** and **SamTSE/Scripts** along the paths:
 ```
 ~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussam
