@@ -24,7 +24,8 @@ At the time of the release of games Serious Sam Classic The First Encounter and 
 ```
 ~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussamse
 ```
-for games Serious Sam Classic The First Encounter and Serious Sam Classic The Second Encounter respectively.
+overwriting existing files.  
+For the games Serious Sam Classic The First Encounter and Serious Sam Classic The Second Encounter respectively.
 
 
 [io.itch.tx00100xt.SeriousSamClassic-VK]: https://flathub.org/apps/io.itch.tx00100xt.SeriousSamClassic-VK "Serious Sam Classic with Vulkan support on flathub"
