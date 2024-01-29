@@ -26,7 +26,7 @@ At the time of the release of games Serious Sam Classic The First Encounter and 
 ``` 
 For the games Serious Sam Classic The First Encounter and Serious Sam Classic The Second Encounter respectively.
 
-#### XPLUS Modification
+## XPLUS Modification
 The flatpack also contains libraries for running the IXPLUS modification. The modification is launched from the game menu.
 Before starting modifications, download the archives:  
 [Xplus TFE from Google Drive] or [Xplus TFE from pCloud],  
@@ -46,7 +46,7 @@ wget https://archive.org/download/sam-tfe-xplus/SamTFE-XPLUS.tar.xz
 wget https://archive.org/download/sam-tse-xplus/SamTSE-XPLUS.tar.xz
 tar -xJvpf SamTFE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussam
 tar -xJvpf SamTSE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussamse
-rm SamTFE-XPLUS.tar.xz && rm SamTFE-XPLUS.tar.xz
+rm SamTFE-XPLUS.tar.xz && rm SamTSE-XPLUS.tar.xz
 ```
 or
 ```
@@ -55,7 +55,7 @@ for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/
 for var in a b c; do wget https://github.com/tx00100xt/serioussam-mods/raw/main/SamTSE-XPLUS/SamTSE-XPLUS.tar.xz.parta$var; done; cat SamTSE-XPLUS.tar.xz.part* > SamTSE-XPLUS.tar.xz
 tar -xJvpf SamTFE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussam
 tar -xJvpf SamTSE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussamse
-rm SamTFE-XPLUS.tar.xz && rm SamTFE-XPLUS.tar.xz
+rm SamTFE-XPLUS.tar.xz && rm SamTSE-XPLUS.tar.xz
 ```
 
 [io.itch.tx00100xt.SeriousSamClassic-VK]: https://flathub.org/apps/io.itch.tx00100xt.SeriousSamClassic-VK "Serious Sam Classic with Vulkan support on flathub"
