@@ -30,7 +30,7 @@ At the time of the release of games Serious Sam Classic The First Encounter and 
 For the games Serious Sam Classic The First Encounter and Serious Sam Classic The Second Encounter respectively.
 
 ### XPLUS Modification
-The flatpack also contains libraries for running the IXPLUS modification. The modification is launched from the game menu.
+The flatpack also contains libraries for running the XPLUS modification. The modification is launched from the game menu.
 Before starting modifications, download the archives:  
 [Xplus TFE from Google Drive] or [Xplus TFE from pCloud],  
 [Xplus TSE from Google Drive] or [Xplus TSE from pCloud],  
@@ -60,6 +60,7 @@ tar -xJvpf SamTFE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic
 tar -xJvpf SamTSE-XPLUS.tar.xz -C ~/.var/app/io.itch.tx00100xt.SeriousSamClassic-VK/data/Serious-Engine/serioussamse
 rm SamTFE-XPLUS.tar.xz && rm SamTSE-XPLUS.tar.xz
 ```
+After unpacking the archives for the XPLUS mod, simply select this mod in the game menu.
 
 [io.itch.tx00100xt.SeriousSamClassic-VK]: https://flathub.org/apps/io.itch.tx00100xt.SeriousSamClassic-VK "Serious Sam Classic with Vulkan support on flathub"
 [Xplus TFE from Google Drive]: https://drive.google.com/file/d/1MPmibfMCGTWFBSGeFWG3uae0zZzJpiKy/view?usp=sharing "Serious Sam Classic XPLUS Mod"
