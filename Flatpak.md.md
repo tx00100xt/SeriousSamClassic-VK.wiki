@@ -26,7 +26,7 @@ At the time of the release of games Serious Sam Classic The First Encounter and 
 ``` 
 For the games Serious Sam Classic The First Encounter and Serious Sam Classic The Second Encounter respectively.
 
-## XPLUS Modification
+### XPLUS Modification
 The flatpack also contains libraries for running the IXPLUS modification. The modification is launched from the game menu.
 Before starting modifications, download the archives:  
 [Xplus TFE from Google Drive] or [Xplus TFE from pCloud],  
