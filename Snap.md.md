@@ -18,7 +18,7 @@
 
 This snap is now in the store, simply run
 
-    $ sudo snap install serioussam-vk --beta
+    $ sudo snap install serioussam-vk
 
 ## Game data
 
