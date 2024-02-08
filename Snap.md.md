@@ -1,5 +1,3 @@
-Snap
-----
 [![serioussamc-vk](https://snapcraft.io//serioussam-vk/badge.svg)](https://snapcraft.io/serioussam-vk)
 
 <h1 align="center">
