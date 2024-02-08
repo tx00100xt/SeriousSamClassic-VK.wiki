@@ -1,3 +1,5 @@
+Snap
+----
 [![serioussamc-vk](https://snapcraft.io//serioussam-vk/badge.svg)](https://snapcraft.io/serioussam-vk)
 
 <h1 align="center">
@@ -55,6 +57,17 @@ Run it from shell:
     tar -xJvpf SamTSE-XPLUS.tar.xz -C ~/snap/serioussam-vk/current/.local/share/Serious-Engine/serioussamse
 
 Next, run the modification from the game menu
+
+## Vulkan settings
+
+At the time of the release of games Serious Sam Classic The First Encounter and Serious Sam Classic The Second Encounter, there was no Vulcan support. If you need Vulkan render settings from the menu, then copy directories **SamTFE/Scripts** and **SamTSE/Scripts** from this repo along the paths (overwriting existing files):
+```
+~/snap/serioussam-vk/current/.local/share/Serious-Engine/serioussam
+```
+```
+~/snap/serioussam-vk/current/.local/share/Serious-Engine/serioussamse
+``` 
+For the games Serious Sam Classic The First Encounter and Serious Sam Classic The Second Encounter respectively.
 
 ## Known Issues
 
