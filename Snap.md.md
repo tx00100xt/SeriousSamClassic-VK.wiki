@@ -70,4 +70,3 @@ For the games Serious Sam Classic The First Encounter and Serious Sam Classic Th
 ## Known Issues
 
 * There is no multiplayer compatibility between Windows and *nix systems.
-* If there is no sound at startup, select its format from the audio menu. If you cannot select an audio format, restart the game.
